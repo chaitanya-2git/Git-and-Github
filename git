@@ -1,0 +1,561 @@
+GIT AND GITHUB COMMANDS
+========================
+
+
+WHAT IS GIT?
+------------
+
+Git is a version control system.
+Tracks changes in your code.
+Works locally on your computer.
+
+
+WHAT IS GITHUB?
+---------------
+
+GitHub is a cloud platform.
+Stores your Git repositories online.
+Allows collaboration with others.
+
+
+INITIAL SETUP
+-------------
+
+Install Git:
+sudo apt install git -y
+
+Check Git version:
+git --version
+
+Configure username:
+git config --global user.name "Your Name"
+
+Configure email:
+git config --global user.email "your@email.com"
+
+Check configuration:
+git config --list
+
+
+BASIC GIT COMMANDS
+------------------
+
+1. INITIALIZE REPOSITORY
+
+Create new repository:
+git init
+
+Check status:
+git status
+
+
+2. ADD FILES
+
+Add single file:
+git add filename
+
+Add all files:
+git add .
+
+Add specific extension:
+git add *.txt
+
+
+3. COMMIT CHANGES
+
+Commit with message:
+git commit -m "Your message here"
+
+Commit all changes:
+git commit -am "Message"
+
+
+4. VIEW HISTORY
+
+View commit history:
+git log
+
+View short history:
+git log --oneline
+
+View last 5 commits:
+git log -5
+
+
+5. BRANCHES
+
+Create new branch:
+git branch branch-name
+
+List all branches:
+git branch
+
+Switch to branch:
+git checkout branch-name
+
+Create and switch:
+git checkout -b branch-name
+
+Delete branch:
+git branch -d branch-name
+
+Rename branch:
+git branch -m old-name new-name
+
+
+6. MERGE
+
+Merge branch into current:
+git merge branch-name
+
+
+7. REMOVE FILES
+
+Remove file from Git:
+git rm filename
+
+Remove from Git but keep locally:
+git rm --cached filename
+
+
+GITHUB COMMANDS
+---------------
+
+1. CONNECT TO GITHUB
+
+Add remote repository:
+git remote add origin https://github.com/username/repo.git
+
+View remote:
+git remote -v
+
+Change remote URL:
+git remote set-url origin new-url
+
+
+2. PUSH TO GITHUB
+
+Push to main branch:
+git push origin main
+
+Push to master branch:
+git push origin master
+
+Push all branches:
+git push --all
+
+Force push (careful!):
+git push -f origin main
+
+
+3. PULL FROM GITHUB
+
+Pull latest changes:
+git pull origin main
+
+Fetch changes (don't merge):
+git fetch origin
+
+
+4. CLONE REPOSITORY
+
+Clone from GitHub:
+git clone https://github.com/username/repo.git
+
+Clone specific branch:
+git clone -b branch-name url
+
+
+FIRST TIME PUSH TO GITHUB
+--------------------------
+
+Step 1: Create repo on GitHub website
+
+Step 2: Initialize Git locally
+git init
+
+Step 3: Add files
+git add .
+
+Step 4: Commit
+git commit -m "First commit"
+
+Step 5: Add remote
+git remote add origin https://github.com/username/repo.git
+
+Step 6: Push
+git push -u origin main
+
+
+COMMON WORKFLOWS
+----------------
+
+WORKFLOW 1: Start new project
+
+mkdir my-project
+cd my-project
+git init
+Create files
+git add .
+git commit -m "Initial commit"
+git remote add origin url
+git push -u origin main
+
+
+WORKFLOW 2: Work on existing project
+
+git clone url
+cd project
+Make changes
+git add .
+git commit -m "Description"
+git push origin main
+
+
+WORKFLOW 3: Create feature branch
+
+git checkout -b feature-branch
+Make changes
+git add .
+git commit -m "New feature"
+git push origin feature-branch
+git checkout main
+git merge feature-branch
+
+
+UNDO COMMANDS
+-------------
+
+Undo last commit (keep changes):
+git reset --soft HEAD~1
+
+Undo last commit (discard changes):
+git reset --hard HEAD~1
+
+Discard changes in file:
+git checkout -- filename
+
+Unstage file:
+git reset filename
+
+
+VIEW DIFFERENCES
+----------------
+
+See changes not staged:
+git diff
+
+See staged changes:
+git diff --staged
+
+See changes between branches:
+git diff branch1 branch2
+
+
+STASH COMMANDS
+--------------
+
+Save current work:
+git stash
+
+List stashes:
+git stash list
+
+Apply latest stash:
+git stash apply
+
+Apply and remove stash:
+git stash pop
+
+Remove stash:
+git stash drop
+
+
+IGNORE FILES
+------------
+
+Create .gitignore file:
+vim .gitignore
+
+Add patterns:
+*.log
+node_modules/
+.env
+temp/
+
+Then commit:
+git add .gitignore
+git commit -m "Add gitignore"
+
+
+TAGS
+----
+
+Create tag:
+git tag v1.0
+
+Create annotated tag:
+git tag -a v1.0 -m "Version 1.0"
+
+List tags:
+git tag
+
+Push tags:
+git push origin --tags
+
+Delete tag:
+git tag -d v1.0
+
+
+COLLABORATION COMMANDS
+----------------------
+
+Pull request workflow on GitHub:
+1. Fork repository on GitHub
+2. git clone your-fork-url
+3. git checkout -b my-feature
+4. Make changes
+5. git add .
+6. git commit -m "Add feature"
+7. git push origin my-feature
+8. Create Pull Request on GitHub
+
+
+UPDATE FORK
+-----------
+
+Add upstream:
+git remote add upstream original-repo-url
+
+Fetch upstream:
+git fetch upstream
+
+Merge upstream:
+git merge upstream/main
+
+
+COMMON ERRORS AND FIXES
+------------------------
+
+Error 1: Permission denied
+Fix: Setup SSH key or use HTTPS
+
+Error 2: Merge conflict
+Fix: Open file, resolve conflict, then:
+git add filename
+git commit
+
+Error 3: Already up to date
+Means: No new changes to pull
+
+Error 4: fatal: not a git repository
+Fix: Run git init first
+
+
+DAILY USE COMMANDS
+------------------
+
+Check what changed:
+git status
+
+Add changes:
+git add .
+
+Commit:
+git commit -m "Message"
+
+Push:
+git push origin main
+
+Pull latest:
+git pull origin main
+
+
+GIT FLOW EXAMPLE
+----------------
+
+Morning:
+git pull origin main
+
+During work:
+Make changes
+git status
+git add .
+git commit -m "Fixed bug"
+
+End of day:
+git push origin main
+
+
+BEST PRACTICES
+--------------
+
+1. Commit often with clear messages
+2. Pull before you push
+3. Use branches for new features
+4. Don't commit sensitive data
+5. Use .gitignore properly
+6. Write meaningful commit messages
+
+
+COMMIT MESSAGE GUIDELINES
+--------------------------
+
+Good messages:
+"Add user login feature"
+"Fix navbar responsive issue"
+"Update README with setup steps"
+
+Bad messages:
+"Update"
+"Fix"
+"Changes"
+
+
+GITHUB SPECIFIC
+---------------
+
+Create repository on GitHub:
+Go to github.com
+Click New repository
+Name it
+Click Create
+
+Delete repository:
+Go to Settings
+Scroll down
+Click Delete repository
+
+
+SSH SETUP (Optional but recommended)
+------------------------------------
+
+Generate SSH key:
+ssh-keygen -t rsa -b 4096 -C "your@email.com"
+
+Copy public key:
+cat ~/.ssh/id_rsa.pub
+
+Add to GitHub:
+GitHub Settings > SSH Keys > New SSH Key
+Paste key
+
+Test connection:
+ssh -T git@github.com
+
+
+QUICK REFERENCE
+---------------
+
+git init - Start new repo
+git clone - Copy repo from GitHub
+git add - Stage changes
+git commit - Save changes
+git push - Upload to GitHub
+git pull - Download from GitHub
+git status - Check current state
+git log - View history
+git branch - Manage branches
+git merge - Combine branches
+
+
+PROJECT: PUSH TO GITHUB
+-----------------------
+
+Step 1: Create project folder
+mkdir my-website-monitor
+cd my-website-monitor
+
+Step 2: Copy your script
+cp ../website-monitor/uptime_monitor.sh .
+
+Step 3: Create README
+vim README.md
+(Write project description)
+
+Step 4: Initialize Git
+git init
+
+Step 5: Add files
+git add .
+
+Step 6: First commit
+git commit -m "Initial commit - Website Uptime Monitor"
+
+Step 7: Create repo on GitHub
+(Do this on github.com)
+
+Step 8: Add remote
+git remote add origin https://github.com/yourusername/website-monitor.git
+
+Step 9: Push
+git push -u origin main
+
+
+README.md TEMPLATE
+------------------
+
+# Website Uptime Monitor
+
+Automated website monitoring using Shell Scripting
+
+## Features
+- Monitors multiple websites
+- Checks every 5 minutes
+- Generates logs
+- Creates alerts
+
+## Tech Stack
+- Bash
+- AWS EC2
+- Cron Job
+- curl
+
+## Setup
+```bash
+chmod 755 uptime_monitor.sh
+./uptime_monitor.sh
+```
+
+## Author
+Your Name
+
+
+COMMON GIT COMMANDS SUMMARY
+----------------------------
+
+Initialize:
+git init
+
+Clone:
+git clone url
+
+Status:
+git status
+
+Add:
+git add .
+
+Commit:
+git commit -m "message"
+
+Push:
+git push origin main
+
+Pull:
+git pull origin main
+
+Branch:
+git branch name
+
+Checkout:
+git checkout name
+
+Merge:
+git merge name
+
+Log:
+git log
+
+
+END OF GIT COMMANDS
